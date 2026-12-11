@@ -5,5 +5,4 @@ export interface RegisterRequest {
     password:string;  
     birthdate:string;    
     gender:number;
-    role:number; 
 }

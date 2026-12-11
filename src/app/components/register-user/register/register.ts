@@ -2,7 +2,7 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { AuthService } from '../../../services/auth-service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RegisterRequest } from '../../../models/register-request';
-import { ActivatedRoute, Router, ActivatedRouteSnapshot, Params, RouterLink} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { passwordMatchValidator } from '../../../shared/validators/password-match-validator';
 
 @Component({
@@ -14,9 +14,7 @@ import { passwordMatchValidator } from '../../../shared/validators/password-matc
 export class Register implements OnInit {
   private authService = inject(AuthService);
   private router = inject(Router);
-  private activatedRoute = inject(ActivatedRoute);
-  
-  role = signal(0);
+
   errorMessage: string | null = null;
   maxDate = signal<string>(''); 
   showPassword = false;
@@ -37,12 +35,6 @@ export class Register implements OnInit {
     gender: new FormControl(0,[ Validators.required])    
   },{validators: passwordMatchValidator()});
 
-  constructor() {
-    this.activatedRoute.params.subscribe((params) => {
-      this.setRoleForForm(params);
-    });    
-  }
-
   // Se ejecuta al cargar la página y calcula la fecha máxima (hace 18 años)
   ngOnInit() {
     const today = new Date();
@@ -54,18 +46,6 @@ export class Register implements OnInit {
     this.maxDate.set(`${maxYear}-${month}-${day}`);
   }
 
-  setRoleForForm(params:Params){
-    if (this.checkifParamHasValue(params,'role')) {
-      this.role.set(params['role'] === 'admin' ? 1 : 0);
-      return;
-    } 
-    this.role.set(0);
-  }
-
-  checkifParamHasValue(params:any, key:string): boolean {
-    return params[key] !== undefined && params[key] !== null && params[key] !== '';
-  }
-
   registerUser() {
     let registerRequest:RegisterRequest = {
       firstname: this.registerForm.value.firstname||'',
@@ -73,8 +53,7 @@ export class Register implements OnInit {
       email: this.registerForm.value.email||'',
       password: this.registerForm.value.password||'',
       birthdate: this.registerForm.value.birthdate||'',
-      gender: Number(this.registerForm.value.gender) || 0,
-      role: this.role()
+      gender: Number(this.registerForm.value.gender) || 0
     }
 
     this.authService.register(registerRequest).subscribe({

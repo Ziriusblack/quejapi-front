@@ -30,7 +30,7 @@ export class NavigationBar {
   guestNavItems = [
     { name: 'Inicio', route: '/' },
     { name: 'Ingresar', route: '/login' },
-    { name: 'Registrarse', route: '/register/user' }   
+    { name: 'Registrarse', route: '/register' }   
   ];
 
   constructor() {  

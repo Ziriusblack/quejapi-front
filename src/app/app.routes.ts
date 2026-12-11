@@ -24,7 +24,8 @@ export const routes: Routes = [
     { path: 'user/complaint', component: CreateComplaint, canActivate: [UserGuard] },
     { path: 'user/complaints/:id', component: ViewComplaint, canActivate: [UserGuard] },
 
-    { path: 'register/:role', component: Register },
+    { path: 'register', component: Register },
+    { path: 'register/:role', redirectTo: 'register' }, // enlaces antiguos
     { path: 'login', component: Login },
     { path: 'forgot-password', component: ForgotPassword },
 

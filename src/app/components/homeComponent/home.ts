@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { NavigationBar } from "../navigation-bar/navigation-bar";
 import { RouterLink } from "@angular/router";
 import { StatsService } from '../../admin-features/services/stats-service';
-import { PQRSStatistics } from '../../models/pqrsstatistics';
+import { PublicStats } from '../../models/public-stats';
 
 @Component({
   selector: 'app-home',
@@ -14,7 +14,7 @@ import { PQRSStatistics } from '../../models/pqrsstatistics';
 })
 export class Home implements OnInit {
 
-  statistics = signal<PQRSStatistics | null>(null);
+  statistics = signal<PublicStats | null>(null);
 
   private statsService = inject(StatsService);
 
@@ -23,7 +23,7 @@ export class Home implements OnInit {
   }
 
   loadStatistics(): void {
-    this.statsService.getStatistics({}).subscribe({
+    this.statsService.getPublicStatistics().subscribe({
       next: (data) => {
         this.statistics.set(data);
       },
