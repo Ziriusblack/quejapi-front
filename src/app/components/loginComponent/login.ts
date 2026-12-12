@@ -36,7 +36,9 @@ export class Login {
       error: (error) => {
         console.error('Login failed', error);
         this.isLoading = false; // Desactiva el estado de carga
-        this.errorMessage = 'Usuario o contraseña incorrectos intente nuevamente.'; // Mensaje de error
+        this.errorMessage = error.status === 401
+          ? 'Usuario o contraseña incorrectos, intente nuevamente.'
+          : 'No pudimos conectar con el servidor. Intente de nuevo en un momento.';
       }
     });
   }

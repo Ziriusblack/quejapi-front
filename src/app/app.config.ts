@@ -4,6 +4,7 @@ import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { jwtInterceptorInterceptor } from './interceptors/jwt-interceptor-interceptor';
+import { authErrorInterceptor } from './interceptors/auth-error-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,7 +15,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled'
       })),
     provideHttpClient(
-      withInterceptors([jwtInterceptorInterceptor])
+      withInterceptors([jwtInterceptorInterceptor, authErrorInterceptor])
     )
   ]
 };

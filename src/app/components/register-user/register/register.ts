@@ -61,7 +61,9 @@ export class Register implements OnInit {
         this.router.navigate(['/login']); 
       },
       error: (error) => {        
-        this.errorMessage = 'Parece que hubo un error. Intente nuevamente en un momento.';
+        this.errorMessage = error.status === 409
+          ? 'Ya existe una cuenta con ese correo. Inicie sesión o recupere su contraseña.'
+          : 'Parece que hubo un error. Intente nuevamente en un momento.';
       }
     });
   }
